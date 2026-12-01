@@ -332,7 +332,7 @@ function scoreBlocks(sh){ var p = []; if(sh.gs) p.push('<div class="scblock"><di
 function attrLine(sh){ var p = [areaName()]; var dm = havM(basePos(), shopLL(sh)); if(dm !== null) p.push(fmtDist(dm)); if((sh.g + sh.w + sh.s + sh.tags.join('')).indexOf('飲み放題') >= 0) p.push(T('飲み放題あり')); var sk = smokeKind(sh); if(sk) p.push(T(sk === 'ns' ? '禁煙' : (sk === 'sm' ? '喫煙可' : '分煙'))); return p.join(' · '); }
 function shopRowHtml(sh, idx){ var top = sh.img ? '<img class="srimg" src="' + PH[sh.img] + '">' : (sh.ph ? '<img class="srimg" src="' + PHB + sh.ph[0] + '">' : '<div class="srimg noimg nz' + ((sh.n.charCodeAt(0) + sh.n.length) % 4) + '"></div>'); return '<div class="srow" onclick="openShop(' + idx + ')">' + top + '<div class="srbody"><div class="srname">' + sh.n + '</div><div class="scline">' + scoreLine(sh, false) + '</div><div class="srmeta">' + dispG(sh) + (sh.b ? ' · ' + shortB(sh.b) : '') + '</div>' + reasonHtml(sh) + (sh.w ? '<div class="srw">' + sh.w + '</div>' : '') + '</div></div>'; }
 function compactRowHtml(sh, a, oc, badge){ var th = sh.ph ? '<img class="crimg" src="' + PHB + sh.ph[0] + '">' : (sh.img ? '<img class="crimg" src="' + PH[sh.img] + '">' : '<div class="crimg noimg nz' + ((sh.n.charCodeAt(0) + sh.n.length) % 4) + '"></div>'); return '<div class="crow" onclick="' + oc + '">' + th + '<div class="crbody"><div class="crname">' + sh.n + '</div><div class="scline sm">' + scoreLine(sh, false) + '</div></div>' + (badge ? '<span class="crbadge">' + badge + '</span>' : '') + '<span class="chev">›</span></div>'; }
-function bkHtml(oc){ return '<button class="bk" onclick="' + oc + '">‹ ' + (LANG() === 'en' ? 'Back' : 'もどる') + '</button>'; }
+
 var SVG_SHARE = '<svg viewBox="0 0 24 24"><path d="M12 2.5l3.4 3.4-1.5 1.5-1-1v6.1h-1.8V6.4l-1 1L8.6 5.9zM5 11.5h3.6v2H7v6.1h10v-6.1h-1.6v-2H19V22H5z" transform="translate(0,-0.5)"/></svg>';
 var SVG_SEARCH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function loginCardHtml(){
@@ -404,7 +404,7 @@ function render(){ syncArea();
       + '<button class="pillbtn" style="bottom:calc(88px + env(safe-area-inset-bottom))" onclick="go(\'ask\')">' + T('はじめる') + '</button><div class="hometrust" id="hometrust">' + (LANG() === 'en' ? 'No account needed · 1–2 minutes' : 'ログインなしで使えます・1〜2分') + '</div><div class="langSwitch"><button class="globeBtn" onclick="toggleLang()" aria-label="Language">' + SVG_GLOBE + '</button>' + (__langMenu ? '<div class="langMenu"><button class="lmItem' + (LANG() === 'ja' ? ' on' : '') + '" onclick="setLang(\'ja\')">日本語' + (LANG() === 'ja' ? '<span class="lmCk">✓</span>' : '') + '</button><button class="lmItem' + (LANG() === 'en' ? ' on' : '') + '" onclick="setLang(\'en\')">English' + (LANG() === 'en' ? '<span class="lmCk">✓</span>' : '') + '</button></div>' : '') + '</div>';
   }
   else if(s.screen==='gate'){
-    h = '<div class="page"><div class="phd">' + bkHtml('gateBack()') + '<span class="phd-t">' + T('ログイン') + '</span></div>'
+    h = '<div class="page"><div class="phd">' + '<span class="phd-t">' + T('ログイン') + '</span></div>'
       + '<div class="gatebody"><img class="gmascot" src="' + ANIM.idle + '"><div class="gatetitle">' + T('ログインしてはじめよう') + '</div><div class="gatesub">' + T('ログインすると、保存や同期ができるよ') + '</div>'
       + loginCardHtml()
       + '<div class="gatenote">' + T('ログインは無料だよ。パスワードは不要で、メールに届く6桁のコードで入れるよ。') + '<br><a href="https://nonbi.jp/privacy/" target="_blank" rel="noopener">' + T('プライバシーポリシー') + '</a></div>'
@@ -413,7 +413,7 @@ function render(){ syncArea();
   else if(s.screen==='ask'){
     var isAreaQ = s.step === 0;
     var cur = isAreaQ ? null : QS[s.step - 1];
-    h = '<div class="page qpage"><div class="phd">' + bkHtml('backStep()') + '<span class="phd-r">' + (s.step + 1) + '/3</span></div>'
+    h = '<div class="page qpage"><div class="phd">' + '<span class="phd-r">' + (s.step + 1) + '/3</span></div>'
       + '<div class="qprog"><i style="width:' + Math.round((s.step + 1) / 3 * 100) + '%"></i></div>'
       + '<div class="qbox qmain"><div class="qask"><img class="qmascot" src="' + ANIM.idle + '"><div class="qtext2">' + (isAreaQ ? T('どのエリアで飲む？') : T(cur.q)) + '</div></div>'
       + (isAreaQ
@@ -428,7 +428,7 @@ function render(){ syncArea();
   } else if(s.screen==='results'){
     var near = s.sortMode === 'near';
     var list = (near ? orderNear() : s.order).slice(0, s.shown);
-    h = '<div class="page"><div class="reshead"><div class="phd">' + bkHtml('backToLastQ()') + '<img class="hdmascot" src="' + ANIM.idle + '"><span class="resphrase">' + T('まずこの3軒、どう？') + '</span></div>'
+    h = '<div class="page"><div class="reshead"><div class="phd">' + '<img class="hdmascot" src="' + ANIM.idle + '"><span class="resphrase">' + T('まずこの3軒、どう？') + '</span></div>'
       + '<div class="sumrow"><span class="sumtx">' + areaName() + ' · ' + ansSummary(s.ans) + '</span><button class="sumedit" onclick="editAns()">' + T('条件を変える') + '</button></div>'
       + refineChipsHtml(s.ans)
       + '<div class="sortrow2"><button class="sorttx' + (near ? '' : ' on') + '" onclick="setSort(\'rec\')">' + T('おすすめ順') + '</button><span class="smid">·</span><button class="sorttx' + (near ? ' on' : '') + '" onclick="setSort(\'near\')">' + T('近い順') + '</button></div></div>'
@@ -439,7 +439,7 @@ function render(){ syncArea();
   }
   else if(s.screen==='map'){
     var __mc = SHOPS.filter(function(x){ return x.ll; }).length;
-    h = '<div class="page mappage"><div class="phd">' + bkHtml('mapBack()') + '<span class="phd-t">' + (LANG() === 'en' ? areaName() + ' spots' : areaName() + 'の酒場') + '</span><span class="phd-r">' + __mc + T('軒') + '</span></div>'
+    h = '<div class="page mappage"><div class="phd">' + '<span class="phd-t">' + (LANG() === 'en' ? areaName() + ' spots' : areaName() + 'の酒場') + '</span><span class="phd-r">' + __mc + T('軒') + '</span></div>'
       + '<div class="maparearow"><button class="adbtn" onclick="toggleAreas()">'+SVG_PIN+'' + areaName() + '<span class="adcaret">▾</span></button></div>'
       + '<div class="mapwrap"><div id="gmap"></div><button class="locbtn2" onclick="locateOnMap()">' + T('◎ 現在地') + '</button></div>'
       + '<div id="mapcard"></div></div>';
@@ -488,7 +488,7 @@ function render(){ syncArea();
     if(!sh.img && sh.ph && sh.ph.length > 1){ dps = '<div class="dps"><img src="'+PHB+sh.ph[1]+'">' + (sh.ph.length > 2 ? '<img src="'+PHB+sh.ph[2]+'">' : '') + (sh.ph.length > 3 ? '<span class="dmore">+' + (sh.ph.length - 3) + '</span>' : '') + '</div>'; }
     var top2 = sh.img ? '<div class="dphotos"><img class="dpm" src="'+PH[sh.img]+'"></div>' : (sh.ph ? '<div class="dphotos"><img class="dpm" src="'+PHB+sh.ph[0]+'">' + dps + '</div>' : '<div class="noimg'+nz2+'" style="height:44px;border-radius:12px">' + T('写真は準備中') + '</div>');
     var favOn = favHas(AREAKEY, sh.n);
-    h = '<div class="page dpage"><div class="phd">' + bkHtml('go(window.__S.ret||\'results\')') + '</div>'
+    h = '<div class="page dpage">'
       + '<div class="dbody">' + top2
       + '<div class="dheadrow"><div class="dheadmain"><div class="dname">' + sh.n + '</div>' + (sh.g ? '<div class="dgenre2">' + dispG(sh) + '</div>' : '') + '</div>' + wentBtnHtml() + '</div>'
       + scoreBlocks(sh)
@@ -538,6 +538,12 @@ function render(){ syncArea();
   var __tbOn = {idle:1, mine:1, account:1};
   if(__tbOn[s.screen] && !s.pick && !s.showAreas && !s.sharePick && !s.logSheet && !s.favPick && !s.listForm){ if(!__tb){ __tb = document.createElement('div'); __tb.id = 'tabbar'; __tb.className = 'tabbar'; ph.appendChild(__tb); } var __act = s.screen === 'mine' ? 1 : (s.screen === 'account' ? 2 : 0); __tb.innerHTML = '<button class="tbtn' + (__act === 0 ? ' on' : '') + '" onclick="go(\'idle\')">' + SVG_SEARCH + '<span>' + T('さがす') + '</span></button><button class="tbtn' + (__act === 1 ? ' on' : '') + '" onclick="goMine()">' + SVG_BMK + '<span>' + T('マイ酒場') + '</span></button><button class="tbtn' + (__act === 2 ? ' on' : '') + '" onclick="go(\'account\')">' + SVG_USER + '<span>' + T('マイページ') + '</span></button>'; __tb.style.display = 'flex'; }
   else if(__tb){ __tb.style.display = 'none'; }
+  var __bp = document.getElementById('bkpill');
+  var __bpMap = {gate: 'gateBack()', ask: 'backStep()', results: 'backToLastQ()', map: 'mapBack()', detail: 'go(window.__S.ret||\'results\')'};
+  var __bpOc = __bpMap[s.screen];
+  var __bpSheet = s.pick || s.showAreas || s.sharePick || s.logSheet || s.locSheet || s.refine || s.favPick || s.listForm || s.stampView;
+  if(__bpOc && !__bpSheet){ if(!__bp){ __bp = document.createElement('button'); __bp.id = 'bkpill'; ph.appendChild(__bp); } __bp.className = 'bkpill' + (s.screen === 'detail' ? ' abv' : ''); __bp.setAttribute('onclick', __bpOc); __bp.innerHTML = '‹ ' + (LANG() === 'en' ? 'Back' : 'もどる'); __bp.style.display = 'flex'; if(s.screen === 'map'){ syncBkPill(); } else { __bp.style.bottom = ''; } }
+  else if(__bp){ __bp.style.display = 'none'; }
   var bl = document.getElementById('botlayer'); if(bl) bl.style.display = (s.screen === 'idle' || s.screen === 'think') ? 'block' : 'none';
   var gb = document.getElementById('gmapbtn'); if(gb) gb.style.display = 'none';
   if(s.screen === 'map'){ initMap(); }
@@ -714,6 +720,7 @@ function botHop(){
 }
 function goMine(){ if(!__user){ var S = window.__S; track('login_prompt_shown', {source: 'mine'}); S.pendingScr = 'mine'; S.screen = 'gate'; save(); render(); return; } go('mine'); }
 function mapBack(){ go(window.__S.mapFrom || 'idle'); }
+function syncBkPill(){ var bp = document.getElementById('bkpill'); if(!bp) return; var mc = document.getElementById('mapcard'); var hh = (window.__S && window.__S.screen === 'map' && mc) ? mc.offsetHeight : 0; bp.style.bottom = hh > 0 ? 'calc(' + (hh + 12) + 'px + env(safe-area-inset-bottom))' : ''; }
 function go(sc){ sndTap(); botHop(); if(sc==='map' && window.__S.screen !== 'map'){ window.__S.mapFrom = window.__S.screen; } window.__S.screen = sc; if(sc==='ask'){window.__S.step=0; window.__S.ans={};} if(sc==='ask'){ track('quiz_start', {}); } if(sc==='results' && !window.__S.order.length){window.__S.screen='idle';} save(); render(); }
 function answer(k, v){
   sndTap(); botHop();
@@ -848,10 +855,10 @@ function initMap(){ var el = document.getElementById('gmap'); if(!el) return; if
 function drawClusters(){ if(!__lmap || typeof L === 'undefined') return; if(__lcluster) __lmap.removeLayer(__lcluster); __lcluster = L.markerClusterGroup({maxClusterRadius: 54, spiderfyOnMaxZoom: true, zoomToBoundsOnClick: true, iconCreateFunction: function(cl){ var n = cl.getChildCount(); var sz = n >= 50 ? 52 : (n >= 20 ? 46 : 40); return L.divIcon({className: 'nbclw', html: '<div class="clb" style="width:' + sz + 'px;height:' + sz + 'px">' + n + '</div>', iconSize: [sz, sz]}); }}); var ms = []; SHOPS.forEach(function(sh, i){ if(!sh.ll) return; var m = L.marker([sh.ll[0], sh.ll[1]], {icon: pinIcon(false)}); (function(idx, mk){ mk.on('click', function(){ selectPin(idx, mk); }); })(i, m); ms.push(m); }); __lcluster.addLayers(ms); __lmap.addLayer(__lcluster); }
 function selectPin(i, m){ if(__lsel) __lsel.setIcon(pinIcon(false)); __lsel = m; if(m) m.setIcon(pinIcon(true)); showMapCard(i); if(__lmap && SHOPS[i].ll) __lmap.panTo([SHOPS[i].ll[0], SHOPS[i].ll[1]]); }
 function drawMeDot(){ if(!__lmap || !ME) return; if(__lme) __lme.remove(); __lme = L.circleMarker([ME.lat, ME.lng], {radius: 8, color: '#ffffff', weight: 3, fillColor: '#2f7bff', fillOpacity: 1}).addTo(__lmap); }
-function locateOnMap(){ if(!navigator.geolocation){ mapNote(T('この端末では位置情報が使えないみたい…')); return; } mapNote(T('現在地を探してる…')); navigator.geolocation.getCurrentPosition(function(p){ ME = {lat: p.coords.latitude, lng: p.coords.longitude}; if(__lmap){ __lmap.setView([ME.lat, ME.lng], 16); drawMeDot(); var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = ''; } else { mapNote(T('地図がまだ読み込み中…もう一度押してね')); } }, function(){ mapNote(T('現在地が取れなかった…端末の位置情報の設定を確認してね')); }, {timeout: 8000, maximumAge: 300000}); }
-function mapNote(msg){ var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = '<div class="mapnote">' + msg + '</div>'; }
-function mapFail(){ var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = '<div class="mapnote">' + T('地図を読み込めなかった…電波のいい場所でもう一度開いてみて') + '<br><button class="mapretry" onclick="initMap()">' + T('もう一度試す') + '</button></div>'; }
-function showMapCard(i){ var sh = SHOPS[i]; var mc = document.getElementById('mapcard'); if(!mc || !sh) return; var top = sh.img ? '<img class="srimg" src="' + PH[sh.img] + '">' : (sh.ph ? '<img class="srimg" src="' + PHB + sh.ph[0] + '">' : '<div class="srimg noimg nz' + ((sh.n.charCodeAt(0) + sh.n.length) % 4) + '"></div>'); mc.innerHTML = '<div class="srow maprow" onclick="openShop(' + i + ')">' + top + '<div class="srbody"><div class="srname">' + sh.n + '</div><div class="scline">' + scoreLine(sh, false) + '</div><div class="srmeta one">' + dispG(sh) + ' ｜ ' + sh.a + '</div></div></div>'; }
+function locateOnMap(){ if(!navigator.geolocation){ mapNote(T('この端末では位置情報が使えないみたい…')); return; } mapNote(T('現在地を探してる…')); navigator.geolocation.getCurrentPosition(function(p){ ME = {lat: p.coords.latitude, lng: p.coords.longitude}; if(__lmap){ __lmap.setView([ME.lat, ME.lng], 16); drawMeDot(); var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = ''; syncBkPill(); } else { mapNote(T('地図がまだ読み込み中…もう一度押してね')); } }, function(){ mapNote(T('現在地が取れなかった…端末の位置情報の設定を確認してね')); }, {timeout: 8000, maximumAge: 300000}); }
+function mapNote(msg){ var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = '<div class="mapnote">' + msg + '</div>';  syncBkPill(); }
+function mapFail(){ var mc = document.getElementById('mapcard'); if(mc) mc.innerHTML = '<div class="mapnote">' + T('地図を読み込めなかった…電波のいい場所でもう一度開いてみて') + '<br><button class="mapretry" onclick="initMap()">' + T('もう一度試す') + '</button></div>';  syncBkPill(); }
+function showMapCard(i){ var sh = SHOPS[i]; var mc = document.getElementById('mapcard'); if(!mc || !sh) return; var top = sh.img ? '<img class="srimg" src="' + PH[sh.img] + '">' : (sh.ph ? '<img class="srimg" src="' + PHB + sh.ph[0] + '">' : '<div class="srimg noimg nz' + ((sh.n.charCodeAt(0) + sh.n.length) % 4) + '"></div>'); mc.innerHTML = '<div class="srow maprow" onclick="openShop(' + i + ')">' + top + '<div class="srbody"><div class="srname">' + sh.n + '</div><div class="scline">' + scoreLine(sh, false) + '</div><div class="srmeta one">' + dispG(sh) + ' ｜ ' + sh.a + '</div></div></div>';  syncBkPill(); }
 var __posterFile = null, __posterKey = '';
 function prepPoster(){ var sh = SHOPS[window.__S.shop]; if(!sh) return; var key = AREAKEY + '-' + sh.id; if(__posterKey === key) return; __posterKey = key; __posterFile = null; makePoster(sh, shopUrl(sh)).then(function(f){ if(__posterKey === key) __posterFile = f; }).catch(function(){}); }
 function setSharePick(v){ window.__S.sharePick = v; save(); render(); }
@@ -1322,7 +1329,8 @@ render();
 .phd{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 16px;flex:none}
 .phd-t{font-size:16px;font-weight:800;color:#17130c}
 .phd-r{margin-left:auto;font-size:13px;font-weight:800;color:#96805a}
-.bk{background:none;border:none;font-family:inherit;font-size:15px;font-weight:800;color:#17130c;cursor:pointer;padding:10px 6px 10px 0;flex:none}
+.bkpill{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;background:#fff;border:1px solid #e3d3ac;border-radius:999px;box-shadow:0 3px 10px rgba(23,19,12,.16);font-family:inherit;font-size:14.5px;font-weight:800;color:#17130c;cursor:pointer}
+.bkpill.abv{bottom:calc(80px + env(safe-area-inset-bottom))}
 .hdmascot{width:30px;height:38px;object-fit:cover;object-position:top;border-radius:6px;flex:none}
 .resphrase{font-size:16px;font-weight:800;color:#17130c}
 .reshead{flex:none;background:#fff9ef;position:sticky;top:0;z-index:5;padding-bottom:6px}
@@ -1333,7 +1341,7 @@ render();
 .sorttx{flex:1;height:36px;padding:0 8px;background:#fff;border:1px solid #e3d3ac;font-family:inherit;font-size:13px;font-weight:700;color:#96805a;cursor:pointer}.sorttx:first-of-type{border-radius:999px 0 0 999px;border-right:none}.sorttx:last-of-type{border-radius:0 999px 999px 0}
 .sorttx.on{background:#17130c;color:#fff9ef;font-weight:800;border-color:#17130c}
 .smid{display:none}
-.resbody{padding:8px 16px 28px}
+.resbody{padding:8px 16px 84px}
 .srow{display:flex;gap:12px;background:#fff;border:1px solid #eee0bd;border-radius:16px;padding:10px;margin-bottom:10px;cursor:pointer;animation:riseIn .45s cubic-bezier(.2,.8,.3,1) both}
 .srimg{width:88px;height:88px;border-radius:12px;object-fit:cover;flex:none}
 div.srimg.noimg{height:88px}
@@ -1411,7 +1419,7 @@ div.crimg.noimg{height:56px}
 .mrow.logout .mlb{color:#ff7a00}
 .privnote{font-size:11.5px;color:#a08c5a;font-weight:700;text-align:center;margin-top:14px;line-height:1.7}
 .langopts{padding:2px 0 6px}
-.gatebody{padding:6px 20px 30px;display:flex;flex-direction:column;align-items:center}
+.gatebody{padding:6px 20px 84px;display:flex;flex-direction:column;align-items:center}
 .gmascot{width:64px;height:80px;object-fit:cover;object-position:top;border-radius:10px;margin-top:8px}
 .gatetitle{font-size:19px;font-weight:800;color:#17130c;margin-top:10px}
 .gatesub{font-size:13px;font-weight:700;color:#96805a;margin:6px 0 16px}
@@ -1420,7 +1428,7 @@ div.crimg.noimg{height:56px}
 .gatenote a{color:#b35c00}
 .qprog{height:3px;background:#f0e3c2;border-radius:99px;overflow:hidden;margin:0 16px;flex:none}
 .qprog i{display:block;height:100%;background:#ff7a00;border-radius:99px}
-.qmain{position:static;flex:1;display:flex;flex-direction:column;padding:18px 20px 26px;animation:none;width:auto}
+.qmain{position:static;flex:1;display:flex;flex-direction:column;padding:18px 20px 70px;animation:none;width:auto}
 .qask{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .qmascot{width:46px;height:58px;object-fit:cover;object-position:top;border-radius:8px;flex:none}
 .qtext2{font-size:19px;font-weight:800;color:#17130c;line-height:1.45}
@@ -1431,8 +1439,8 @@ div.crimg.noimg{height:56px}
 .qchev{margin-left:auto;font-size:20px;color:#c9b894;font-weight:800;flex:none}
 .qnote{margin-top:auto;text-align:center;font-size:12px;font-weight:700;color:#a08c5a;padding-top:18px}
 .homesub{font-size:13px;font-weight:700;color:#8a6d3f;margin-top:10px;letter-spacing:0;line-height:1.6;padding:0 12px}
-.dpage .phd{position:sticky;top:0;background:#fff9ef;z-index:5}
-.dbody{padding:2px 16px 20px}
+
+.dbody{padding:2px 16px 54px}
 .dpage .dphotos{height:168px}
 .dpage .dname{font-size:20px;line-height:1.35}
 .dheadrow{display:flex;align-items:flex-start;gap:10px;margin-top:12px}
