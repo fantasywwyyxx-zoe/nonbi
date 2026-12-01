@@ -266,5 +266,6 @@ ok('function ensureLists(' in html and 'function listOf(' in html and 'function 
 ok('function favPickHtml(' in html and 'function favTap(' in html and '保存先のリスト' in html and '保存を取り消す' in html, 'v129: detail save opens the list picker with an unsave row')
 ok('function listFormHtml(' in html and 'function deleteList(' in html and 'listchips' in html and 'function setMineList(' in html, 'v129: mine list chips, create/rename form, delete returns shops to default')
 ok('function pullLists(' in html and 'ts: S.listsTs' in html, 'v129: lists cloud sync is a separate guarded timestamped payload')
+ok('function favTap(a, n, ev){ if(ev) ev.stopPropagation(); if(requireLogin()) return; sndTap(); var S = window.__S; ensureLists(); S.favPick = {a: a, n: n}; favRender(); }' in html and 'if(favHas(a, n) || (S.lists' not in html, 'v130: detail save always opens the list picker, no one-tap shortcut')
 print("RESULT:", "ALL PASS" if not fails else "%d FAILURES" % len(fails))
 sys.exit(1 if fails else 0)

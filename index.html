@@ -781,7 +781,7 @@ function addFavTo(id, a, n){ var S = window.__S; ensureLists(); var L = listById
 function removeFavAll(a, n){ var S = window.__S; ensureLists(); S.favs = S.favs.filter(function(f){ return !(f.a === a && f.n === n); }); S.lists.forEach(function(L){ L.items = L.items.filter(function(f){ return !(f.a === a && f.n === n); }); }); listsChanged(); }
 function moveFavTo(id, a, n){ var S = window.__S; ensureLists(); S.lists.forEach(function(L){ L.items = L.items.filter(function(f){ return !(f.a === a && f.n === n); }); }); var L = listById(id) || S.lists[0]; L.items.push({a: a, n: n}); if(!favHas(a, n)) S.favs.push({a: a, n: n}); listsChanged(); }
 function favRender(){ var sc = document.querySelector('.page'); var sy = sc ? sc.scrollTop : 0; save(); render(); var sc2 = document.querySelector('.page'); if(sc2 && sy) sc2.scrollTop = sy; }
-function favTap(a, n, ev){ if(ev) ev.stopPropagation(); if(requireLogin()) return; sndTap(); var S = window.__S; ensureLists(); if(favHas(a, n) || (S.lists || []).length > 1){ S.favPick = {a: a, n: n}; favRender(); return; } addFavTo('fav', a, n); track('fav_add', {shop_key: a + '|' + n}); toast(T('お気に入りに追加したよ')); favRender(); }
+function favTap(a, n, ev){ if(ev) ev.stopPropagation(); if(requireLogin()) return; sndTap(); var S = window.__S; ensureLists(); S.favPick = {a: a, n: n}; favRender(); }
 function openFavPick(a, n){ if(requireLogin()) return; sndTap(); window.__S.favPick = {a: a, n: n}; save(); render(); }
 function openFavPickIdx(a, i){ var arr = AREAS[a]; var sh = arr && arr[i]; if(sh) openFavPick(a, sh.n); }
 function closeFavPick(){ window.__S.favPick = null; favRender(); }
